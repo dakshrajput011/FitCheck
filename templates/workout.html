@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FitCheck — AI Workout Plan</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../static/css/workout.css"/>
+</head>
+<body>
+
+<div class="app-wrapper">
+
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="brand">
+        <div class="brand-icon">💙</div>
+        <div class="brand-name">Fit<span>Check</span></div>
+      </div>
+      <button class="sidebar-close d-lg-none" onclick="toggleSidebar()">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <div class="user-info">
+      <div class="avatar">RK</div>
+      <div>
+        <div class="user-name">Rahul Kumar</div>
+        <div class="user-goal">Goal: Lose Weight</div>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Main Menu</div>
+      <a href="dashboard.html" class="nav-item"><i class="fas fa-th-large nav-icon"></i><span>Dashboard</span></a>
+      <a href="bmi.html"       class="nav-item"><i class="fas fa-weight nav-icon"></i><span>BMI Calculator</span></a>
+      <a href="calories.html"  class="nav-item"><i class="fas fa-fire nav-icon"></i><span>Calorie Tracker</span></a>
+      <a href="weight.html"    class="nav-item"><i class="fas fa-balance-scale nav-icon"></i><span>Weight Tracker</span></a>
+      <div class="nav-section-label">Health</div>
+      <a href="diet.html"     class="nav-item"><i class="fas fa-apple-alt nav-icon"></i><span>Diet Plan</span></a>
+      <a href="workout.html"  class="nav-item active"><i class="fas fa-dumbbell nav-icon"></i><span>Workout</span></a>
+      <a href="progress.html" class="nav-item"><i class="fas fa-chart-line nav-icon"></i><span>Progress</span></a>
+      <div class="nav-section-label">Account</div>
+      <a href="#"          class="nav-item"><i class="fas fa-cog nav-icon"></i><span>Settings</span></a>
+      <a href="login.html" class="nav-item logout"><i class="fas fa-sign-out-alt nav-icon"></i><span>Logout</span></a>
+    </nav>
+  </aside>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main class="main-content">
+
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="menu-toggle d-lg-none" onclick="toggleSidebar()">
+          <i class="fas fa-bars"></i>
+        </button>
+        <div class="page-title">
+          <h1>🏋️ AI Workout Plan</h1>
+          <p id="todayDate">Today, Loading...</p>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="ai-badge"><i class="fas fa-robot"></i> Powered by Claude AI</div>
+        <div class="avatar-sm">RK</div>
+      </div>
+    </header>
+
+    <div class="page-body">
+
+      <!-- ===== INPUT CARD ===== -->
+      <div class="input-card">
+        <div class="input-card-header">
+          <h3><i class="fas fa-robot"></i> Tell AI About Your Fitness</h3>
+          <p>Fill in your details and Claude AI will generate a personalized workout plan for you!</p>
+        </div>
+
+        <div class="input-grid">
+          <div class="field-group">
+            <label class="field-label">Fitness Goal</label>
+            <select id="workoutGoal" class="field-select">
+              <option value="lose weight and burn fat">🔥 Lose Weight & Burn Fat</option>
+              <option value="build muscle and gain strength">💪 Build Muscle</option>
+              <option value="improve stamina and cardio">🏃 Improve Stamina</option>
+              <option value="stay fit and active">⚖️ Stay Fit & Active</option>
+              <option value="improve flexibility">🧘 Improve Flexibility</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label">Fitness Level</label>
+            <select id="fitnessLevel" class="field-select">
+              <option value="beginner">🟢 Beginner (0–6 months)</option>
+              <option value="intermediate" selected>🟡 Intermediate (6m–2yr)</option>
+              <option value="advanced">🔴 Advanced (2+ years)</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label">Days Per Week</label>
+            <select id="workoutDays" class="field-select">
+              <option value="3">3 Days/Week</option>
+              <option value="4" selected>4 Days/Week</option>
+              <option value="5">5 Days/Week</option>
+              <option value="6">6 Days/Week</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label">Session Duration</label>
+            <select id="workoutDuration" class="field-select">
+              <option value="30 minutes">30 Minutes</option>
+              <option value="45 minutes" selected>45 Minutes</option>
+              <option value="60 minutes">60 Minutes</option>
+              <option value="90 minutes">90 Minutes</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label">Equipment Available</label>
+            <select id="equipment" class="field-select">
+              <option value="gym with full equipment">🏋️ Full Gym</option>
+              <option value="home with dumbbells">🏠 Home + Dumbbells</option>
+              <option value="no equipment, bodyweight only">🤸 Bodyweight Only</option>
+              <option value="resistance bands">🔄 Resistance Bands</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label">Age</label>
+            <div class="input-wrap">
+              <i class="fas fa-user input-icon"></i>
+              <input type="number" id="workoutAge" class="field-input" placeholder="e.g. 25" value="25"/>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label">Any Injuries?</label>
+            <div class="input-wrap">
+              <i class="fas fa-exclamation-triangle input-icon"></i>
+              <input type="text" id="injuries" class="field-input" placeholder="e.g. knee pain (optional)"/>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label">Preferred Style</label>
+            <select id="workoutStyle" class="field-select">
+              <option value="weight training">🏋️ Weight Training</option>
+              <option value="HIIT">⚡ HIIT</option>
+              <option value="yoga and stretching">🧘 Yoga & Stretching</option>
+              <option value="mixed cardio and strength">🔀 Mixed (Cardio + Strength)</option>
+            </select>
+          </div>
+        </div>
+
+        <button class="btn-generate" id="generateBtn" onclick="generateWorkoutPlan()">
+          <i class="fas fa-robot"></i> Generate My AI Workout Plan
+        </button>
+      </div>
+
+      <!-- ===== AI RESULT ===== -->
+      <div class="result-area" id="resultArea" style="display:none">
+
+        <!-- Loading -->
+        <div class="loading-card" id="loadingCard" style="display:none">
+          <div class="loading-dots">
+            <span></span><span></span><span></span>
+          </div>
+          <p>Claude AI is creating your personalized workout plan...</p>
+          <small>Hang tight, this takes a few seconds 💪</small>
+        </div>
+
+        <!-- Workout Output -->
+        <div class="workout-output-card" id="workoutOutputCard" style="display:none">
+          <div class="output-header">
+            <div>
+              <h3><i class="fas fa-dumbbell"></i> Your Personalized Workout Plan</h3>
+              <p id="planSubtitle">Generated by Claude AI</p>
+            </div>
+            <button class="btn-regenerate" onclick="generateWorkoutPlan()">
+              <i class="fas fa-sync-alt"></i> Regenerate
+            </button>
+          </div>
+          <div class="workout-plan-content" id="workoutPlanContent"></div>
+        </div>
+      </div>
+
+      <!-- ===== WORKOUT TIMER ===== -->
+      <div class="timer-card">
+        <h3><i class="fas fa-stopwatch"></i> Workout Timer</h3>
+        <div class="timer-display" id="timerDisplay">00:00</div>
+        <div class="timer-btns">
+          <button class="timer-btn start" onclick="startTimer()"><i class="fas fa-play"></i> Start</button>
+          <button class="timer-btn pause" onclick="pauseTimer()"><i class="fas fa-pause"></i> Pause</button>
+          <button class="timer-btn reset" onclick="resetTimer()"><i class="fas fa-redo"></i> Reset</button>
+        </div>
+      </div>
+
+      <!-- ===== QUICK EXERCISES ===== -->
+      <div class="quick-card">
+        <h3><i class="fas fa-bolt"></i> Quick Exercise Library</h3>
+        <div class="category-tabs">
+          <button class="cat-tab active" onclick="showCategory('chest', this)">Chest</button>
+          <button class="cat-tab" onclick="showCategory('back', this)">Back</button>
+          <button class="cat-tab" onclick="showCategory('legs', this)">Legs</button>
+          <button class="cat-tab" onclick="showCategory('cardio', this)">Cardio</button>
+          <button class="cat-tab" onclick="showCategory('core', this)">Core</button>
+        </div>
+        <div class="exercise-grid" id="exerciseGrid"></div>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+<script src="../static/js/workout.js"></script>
+</body>
+</html>

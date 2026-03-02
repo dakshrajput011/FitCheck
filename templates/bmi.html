@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FitCheck — BMI Calculator</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="../static/css/bmi.css"/>
+</head>
+<body>
+
+<div class="app-wrapper">
+
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="brand">
+        <div class="brand-icon">💙</div>
+        <div class="brand-name">Fit<span>Check</span></div>
+      </div>
+      <button class="sidebar-close d-lg-none" onclick="toggleSidebar()">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+
+    <div class="user-info">
+      <div class="avatar">RK</div>
+      <div>
+        <div class="user-name">Rahul Kumar</div>
+        <div class="user-goal">Goal: Lose Weight</div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Main Menu</div>
+      <a href="dashboard.html" class="nav-item"><i class="fas fa-th-large nav-icon"></i><span>Dashboard</span></a>
+      <a href="bmi.html"       class="nav-item active"><i class="fas fa-weight nav-icon"></i><span>BMI Calculator</span></a>
+      <a href="calories.html"  class="nav-item"><i class="fas fa-fire nav-icon"></i><span>Calorie Tracker</span></a>
+      <a href="weight.html"    class="nav-item"><i class="fas fa-balance-scale nav-icon"></i><span>Weight Tracker</span></a>
+
+      <div class="nav-section-label">Health</div>
+      <a href="diet.html"     class="nav-item"><i class="fas fa-apple-alt nav-icon"></i><span>Diet Plan</span></a>
+      <a href="workout.html"  class="nav-item"><i class="fas fa-dumbbell nav-icon"></i><span>Workout</span></a>
+      <a href="progress.html" class="nav-item"><i class="fas fa-chart-line nav-icon"></i><span>Progress</span></a>
+
+      <div class="nav-section-label">Account</div>
+      <a href="#"          class="nav-item"><i class="fas fa-cog nav-icon"></i><span>Settings</span></a>
+      <a href="login.html" class="nav-item logout"><i class="fas fa-sign-out-alt nav-icon"></i><span>Logout</span></a>
+    </nav>
+  </aside>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main class="main-content">
+
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="menu-toggle d-lg-none" onclick="toggleSidebar()">
+          <i class="fas fa-bars"></i>
+        </button>
+        <div class="page-title">
+          <h1>BMI Calculator</h1>
+          <p id="todayDate">Today, Loading...</p>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="notif-btn"><i class="fas fa-bell"></i><span class="notif-dot"></span></div>
+        <div class="avatar-sm">RK</div>
+      </div>
+    </header>
+
+    <div class="page-body">
+
+      <!-- ===== TOP GRID ===== -->
+      <div class="top-grid">
+
+        <!-- Calculator Card -->
+        <div class="calc-card">
+          <h3><i class="fas fa-calculator"></i> Calculate BMI</h3>
+
+          <!-- Unit Toggle -->
+          <div class="unit-toggle">
+            <button class="unit-btn active" id="metricBtn" onclick="switchUnit('metric')">Metric (kg/cm)</button>
+            <button class="unit-btn" id="imperialBtn" onclick="switchUnit('imperial')">Imperial (lb/in)</button>
+          </div>
+
+          <!-- Metric Inputs -->
+          <div id="metricInputs">
+            <div class="field-group">
+              <label class="field-label">Age</label>
+              <div class="input-wrap">
+                <i class="fas fa-user input-icon"></i>
+                <input type="number" id="age" class="field-input" placeholder="e.g. 25" min="1" max="120"/>
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label">Gender</label>
+              <div class="gender-btns">
+                <button class="gender-btn active" id="maleBtn" onclick="selectGender('male')">
+                  <i class="fas fa-mars"></i> Male
+                </button>
+                <button class="gender-btn" id="femaleBtn" onclick="selectGender('female')">
+                  <i class="fas fa-venus"></i> Female
+                </button>
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label">Height (cm)</label>
+              <div class="input-wrap">
+                <i class="fas fa-ruler-vertical input-icon"></i>
+                <input type="number" id="heightCm" class="field-input" placeholder="e.g. 175" min="50" max="300"/>
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label">Weight (kg)</label>
+              <div class="input-wrap">
+                <i class="fas fa-weight input-icon"></i>
+                <input type="number" id="weightKg" class="field-input" placeholder="e.g. 72" step="0.1"/>
+              </div>
+            </div>
+          </div>
+
+          <!-- Imperial Inputs -->
+          <div id="imperialInputs" style="display:none">
+            <div class="field-group">
+              <label class="field-label">Height (ft / in)</label>
+              <div class="dual-input">
+                <div class="input-wrap">
+                  <i class="fas fa-ruler-vertical input-icon"></i>
+                  <input type="number" id="heightFt" class="field-input" placeholder="Feet"/>
+                </div>
+                <div class="input-wrap">
+                  <i class="fas fa-ruler input-icon"></i>
+                  <input type="number" id="heightIn" class="field-input" placeholder="Inches"/>
+                </div>
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label">Weight (lbs)</label>
+              <div class="input-wrap">
+                <i class="fas fa-weight input-icon"></i>
+                <input type="number" id="weightLb" class="field-input" placeholder="e.g. 160"/>
+              </div>
+            </div>
+          </div>
+
+          <button class="btn-calculate" onclick="calculateBMI()">
+            <i class="fas fa-calculator"></i> Calculate BMI
+          </button>
+        </div>
+
+        <!-- Result Card -->
+        <div class="result-card" id="resultCard">
+          <div class="result-placeholder" id="resultPlaceholder">
+            <div class="placeholder-icon">📊</div>
+            <p>Enter your details and click<br/><strong>Calculate BMI</strong></p>
+          </div>
+
+          <div class="result-content" id="resultContent" style="display:none">
+            <div class="bmi-score-wrap">
+              <canvas id="gaugeChart" width="260" height="150"></canvas>
+              <div class="bmi-score-center">
+                <div class="bmi-number" id="bmiNumber">0.0</div>
+                <div class="bmi-label-text" id="bmiLabel">—</div>
+              </div>
+            </div>
+
+            <div class="bmi-category-badge" id="bmiCategoryBadge">—</div>
+
+            <div class="bmi-ranges">
+              <div class="range-item underweight">
+                <span class="range-dot"></span>
+                <span class="range-name">Underweight</span>
+                <span class="range-val">&lt; 18.5</span>
+              </div>
+              <div class="range-item normal">
+                <span class="range-dot"></span>
+                <span class="range-name">Normal</span>
+                <span class="range-val">18.5 – 24.9</span>
+              </div>
+              <div class="range-item overweight">
+                <span class="range-dot"></span>
+                <span class="range-name">Overweight</span>
+                <span class="range-val">25 – 29.9</span>
+              </div>
+              <div class="range-item obese">
+                <span class="range-dot"></span>
+                <span class="range-name">Obese</span>
+                <span class="range-val">&ge; 30</span>
+              </div>
+            </div>
+
+            <div class="ideal-weight" id="idealWeight"></div>
+          </div>
+        </div>
+
+        <!-- Tips Card -->
+        <div class="tips-card" id="tipsCard">
+          <h3><i class="fas fa-lightbulb"></i> Health Tips</h3>
+          <div class="tips-placeholder" id="tipsPlaceholder">
+            <p style="color:#b0bdd4; font-size:0.84rem; text-align:center; padding:20px 0">
+              Calculate BMI to get personalized health tips
+            </p>
+          </div>
+          <div class="tips-list" id="tipsList" style="display:none"></div>
+        </div>
+
+      </div><!-- end top-grid -->
+
+      <!-- ===== BMI SCALE BAR ===== -->
+      <div class="scale-card">
+        <h3><i class="fas fa-ruler-horizontal"></i> BMI Scale</h3>
+        <div class="scale-bar-wrap">
+          <div class="scale-bar">
+            <div class="scale-seg underweight">Underweight<br/>&lt;18.5</div>
+            <div class="scale-seg normal">Normal<br/>18.5–24.9</div>
+            <div class="scale-seg overweight">Overweight<br/>25–29.9</div>
+            <div class="scale-seg obese">Obese<br/>&ge;30</div>
+          </div>
+          <div class="scale-pointer" id="scalePointer" style="display:none">▲</div>
+        </div>
+      </div>
+
+      <!-- ===== BMI HISTORY ===== -->
+      <div class="history-card">
+        <div class="history-header">
+          <h3><i class="fas fa-history"></i> BMI History</h3>
+          <button class="btn-clear" onclick="clearBMIHistory()">
+            <i class="fas fa-trash"></i> Clear
+          </button>
+        </div>
+        <div class="table-wrap">
+          <table class="history-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Height</th>
+                <th>Weight</th>
+                <th>BMI</th>
+                <th>Category</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="bmiHistoryBody">
+              <tr><td colspan="6" class="empty-table">No BMI records yet. Calculate your BMI!</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div><!-- end page-body -->
+  </main>
+</div>
+
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+<script src="../static/js/bmi.js"></script>
+</body>
+</html>

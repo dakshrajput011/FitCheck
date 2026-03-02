@@ -1,0 +1,151 @@
+// ================================
+//   DASHBOARD PAGE — dashboard.js
+//   FitCheck Health Tracker
+// ================================
+
+// ---- SET TODAY'S DATE ----
+function setTodayDate() {
+  const now = new Date();
+  const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+  document.getElementById('todayDate').textContent = 'Today, ' + now.toLocaleDateString('en-IN', options);
+}
+
+// ---- GREETING BASED ON TIME ----
+function setGreeting() {
+  const hour = new Date().getHours();
+  let greeting = '';
+  if (hour < 12)      greeting = 'Good Morning, Rahul! 🌅';
+  else if (hour < 17) greeting = 'Good Afternoon, Rahul! ☀️';
+  else                greeting = 'Good Evening, Rahul! 🌙';
+  document.getElementById('greetingText').textContent = greeting;
+}
+
+// ---- SIDEBAR TOGGLE (Mobile) ----
+function toggleSidebar() {
+  const sidebar = document.getElementById('sidebar');
+  const overlay = document.getElementById('sidebarOverlay');
+  sidebar.classList.toggle('open');
+  overlay.classList.toggle('active');
+}
+
+// ---- WEEKLY CALORIES CHART ----
+function initCaloriesChart() {
+  const ctx = document.getElementById('caloriesChart').getContext('2d');
+
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+      datasets: [
+        {
+          label: 'Consumed',
+          data: [1800, 2100, 1650, 1900, 2200, 1750, 1240],
+          backgroundColor: 'rgba(26, 111, 255, 0.85)',
+          borderRadius: 8,
+          borderSkipped: false,
+        },
+        {
+          label: 'Burned',
+          data: [400, 350, 500, 420, 380, 600, 150],
+          backgroundColor: 'rgba(249, 115, 22, 0.85)',
+          borderRadius: 8,
+          borderSkipped: false,
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          backgroundColor: '#0d1b4b',
+          titleFont: { family: 'Poppins', size: 12 },
+          bodyFont:  { family: 'Poppins', size: 11 },
+          padding: 10,
+          cornerRadius: 8,
+        }
+      },
+      scales: {
+        x: {
+          grid: { display: false },
+          ticks: { font: { family: 'Poppins', size: 11 }, color: '#7a8ba6' }
+        },
+        y: {
+          grid: { color: '#f0f5ff', borderDash: [4, 4] },
+          ticks: { font: { family: 'Poppins', size: 11 }, color: '#7a8ba6' },
+          beginAtZero: true
+        }
+      }
+    }
+  });
+}
+
+// ---- WEIGHT PROGRESS CHART ----
+function initWeightChart() {
+  const ctx = document.getElementById('weightChart').getContext('2d');
+
+  new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul'],
+      datasets: [{
+        label: 'Weight (kg)',
+        data: [78, 76.5, 75, 74.2, 73.5, 72.8, 72],
+        borderColor: '#1a6fff',
+        backgroundColor: 'rgba(26, 111, 255, 0.08)',
+        borderWidth: 2.5,
+        pointBackgroundColor: '#1a6fff',
+        pointBorderColor: '#fff',
+        pointBorderWidth: 2,
+        pointRadius: 5,
+        fill: true,
+        tension: 0.4,
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          backgroundColor: '#0d1b4b',
+          titleFont: { family: 'Poppins', size: 12 },
+          bodyFont:  { family: 'Poppins', size: 11 },
+          padding: 10,
+          cornerRadius: 8,
+          callbacks: {
+            label: (ctx) => ` ${ctx.parsed.y} kg`
+          }
+        }
+      },
+      scales: {
+        x: {
+          grid: { display: false },
+          ticks: { font: { family: 'Poppins', size: 11 }, color: '#7a8ba6' }
+        },
+        y: {
+          grid: { color: '#f0f5ff', borderDash: [4, 4] },
+          ticks: { font: { family: 'Poppins', size: 11 }, color: '#7a8ba6' },
+          beginAtZero: false
+        }
+      }
+    }
+  });
+}
+
+// ---- ANIMATE PROGRESS BARS ON LOAD ----
+function animateProgressBars() {
+  document.querySelectorAll('.progress-fill').forEach(bar => {
+    const width = bar.style.width;
+    bar.style.width = '0%';
+    setTimeout(() => { bar.style.width = width; }, 300);
+  });
+}
+
+// ---- INIT ALL ----
+document.addEventListener('DOMContentLoaded', () => {
+  setTodayDate();
+  setGreeting();
+  initCaloriesChart();
+  initWeightChart();
+  animateProgressBars();
+});

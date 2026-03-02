@@ -1,0 +1,127 @@
+/* ================================
+   PROGRESS TRACKER — progress.css
+   FitCheck Health Tracker
+================================ */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Poppins', sans-serif; background: #f0f5ff; color: #0d1b4b; min-height: 100vh; }
+.app-wrapper { display: flex; min-height: 100vh; }
+
+/* ================================ SIDEBAR ================================ */
+.sidebar { width: 250px; min-height: 100vh; background: #fff; border-right: 1px solid #e0e8ff; display: flex; flex-direction: column; padding: 24px 0; position: fixed; top: 0; left: 0; z-index: 200; box-shadow: 2px 0 20px rgba(26,111,255,0.06); transition: transform 0.3s ease; }
+.sidebar-header { display: flex; align-items: center; justify-content: space-between; padding: 0 20px 20px; border-bottom: 1px solid #e0e8ff; }
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand-icon { width: 38px; height: 38px; background: linear-gradient(135deg,#1a6fff,#0047cc); border-radius: 11px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; }
+.brand-name { font-size: 1.3rem; font-weight: 700; color: #0d1b4b; letter-spacing: -0.02em; }
+.brand-name span { color: #1a6fff; }
+.sidebar-close { background: none; border: none; color: #7a8ba6; font-size: 1.1rem; cursor: pointer; }
+.user-info { display: flex; align-items: center; gap: 12px; padding: 16px 20px; margin: 12px 12px 4px; background: #f0f5ff; border-radius: 12px; }
+.avatar { width: 42px; height: 42px; background: linear-gradient(135deg,#1a6fff,#0047cc); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 0.85rem; font-weight: 700; flex-shrink: 0; }
+.user-name { font-size: 0.88rem; font-weight: 600; color: #0d1b4b; }
+.user-goal { font-size: 0.72rem; color: #7a8ba6; margin-top: 2px; }
+.sidebar-nav { flex: 1; padding: 8px 12px; display: flex; flex-direction: column; gap: 2px; overflow-y: auto; margin-top: 8px; }
+.nav-section-label { font-size: 0.68rem; font-weight: 600; color: #b0bdd4; text-transform: uppercase; letter-spacing: 0.08em; padding: 10px 8px 4px; }
+.nav-item { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 10px; color: #7a8ba6; text-decoration: none; font-size: 0.88rem; font-weight: 500; transition: all 0.2s; }
+.nav-item:hover { background: #f0f5ff; color: #1a6fff; }
+.nav-item.active { background: linear-gradient(135deg,#1a6fff15,#0047cc10); color: #1a6fff; font-weight: 600; border-left: 3px solid #1a6fff; }
+.nav-icon { width: 18px; text-align: center; font-size: 0.95rem; }
+.nav-item.logout { color: #f87171; margin-top: 8px; }
+.nav-item.logout:hover { background: #fff5f5; }
+
+/* ================================ MAIN ================================ */
+.main-content { margin-left: 250px; flex: 1; display: flex; flex-direction: column; }
+.topbar { background: #fff; border-bottom: 1px solid #e0e8ff; padding: 14px 28px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; }
+.topbar-left { display: flex; align-items: center; gap: 16px; }
+.menu-toggle { background: #f0f5ff; border: none; width: 38px; height: 38px; border-radius: 10px; color: #1a6fff; font-size: 1rem; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.page-title h1 { font-size: 1.2rem; font-weight: 700; color: #0d1b4b; line-height: 1; }
+.page-title p { font-size: 0.75rem; color: #7a8ba6; margin-top: 3px; }
+.topbar-right { display: flex; align-items: center; gap: 14px; }
+.avatar-sm { width: 38px; height: 38px; background: linear-gradient(135deg,#1a6fff,#0047cc); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 0.75rem; font-weight: 700; cursor: pointer; }
+
+.period-toggle { display: flex; background: #f0f5ff; border-radius: 10px; padding: 3px; gap: 2px; }
+.period-btn { padding: 6px 14px; border: none; background: transparent; color: #7a8ba6; border-radius: 8px; font-family: 'Poppins', sans-serif; font-size: 0.8rem; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+.period-btn.active { background: linear-gradient(135deg,#1a6fff,#0047cc); color: #fff; box-shadow: 0 3px 10px rgba(26,111,255,0.3); }
+
+.page-body { padding: 24px 28px; display: flex; flex-direction: column; gap: 20px; }
+
+/* ================================ GOAL CARDS ================================ */
+.goal-cards-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+
+.goal-card { background: #fff; border-radius: 18px; padding: 20px; border: 1px solid #e0e8ff; box-shadow: 0 2px 12px rgba(26,111,255,0.07); display: flex; flex-direction: column; align-items: center; gap: 10px; transition: transform 0.2s; }
+.goal-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(26,111,255,0.12); }
+
+.goal-card-top { display: flex; align-items: center; gap: 8px; width: 100%; }
+.goal-icon { width: 32px; height: 32px; border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 0.9rem; }
+.weight-goal  .goal-icon { background: #e8f5ff; color: #1a6fff; }
+.calorie-goal .goal-icon { background: #fff3e0; color: #f97316; }
+.workout-goal .goal-icon { background: #f3e8ff; color: #9333ea; }
+.water-goal   .goal-icon { background: #e0f7fa; color: #06b6d4; }
+
+.goal-label { font-size: 0.82rem; font-weight: 700; color: #0d1b4b; }
+
+.goal-progress-ring { position: relative; display: flex; align-items: center; justify-content: center; }
+.ring-pct { position: absolute; font-size: 1rem; font-weight: 700; color: #0d1b4b; }
+
+.goal-detail { font-size: 0.82rem; font-weight: 600; color: #0d1b4b; }
+.goal-sub { font-size: 0.72rem; color: #7a8ba6; }
+
+/* ================================ CHARTS ROW ================================ */
+.charts-row { display: grid; grid-template-columns: 1.5fr 1fr; gap: 16px; }
+.chart-card { background: #fff; border-radius: 18px; padding: 22px; border: 1px solid #e0e8ff; box-shadow: 0 2px 12px rgba(26,111,255,0.07); }
+.chart-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+.chart-header h3 { font-size: 1rem; font-weight: 700; color: #0d1b4b; }
+.trend { font-size: 0.76rem; font-weight: 600; padding: 4px 10px; border-radius: 10px; display: flex; align-items: center; gap: 5px; }
+.trend.down    { background: #f0fff4; color: #16a34a; }
+.trend.up      { background: #fff5f5; color: #f87171; }
+.trend.neutral { background: #f0f5ff; color: #1a6fff; }
+
+/* ================================ BOTTOM ROW ================================ */
+.bottom-row { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 16px; }
+
+/* Stats Card */
+.stats-card { background: #fff; border-radius: 18px; padding: 22px; border: 1px solid #e0e8ff; box-shadow: 0 2px 12px rgba(26,111,255,0.07); }
+.stats-card h3 { font-size: 1rem; font-weight: 700; color: #0d1b4b; display: flex; align-items: center; gap: 8px; margin-bottom: 16px; }
+.stats-card h3 i { color: #1a6fff; }
+.stats-list { display: flex; flex-direction: column; gap: 10px; }
+.stat-item { display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: 10px; background: #f8faff; }
+.stat-item-icon { width: 34px; height: 34px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 0.85rem; flex-shrink: 0; }
+.calories-ic     { background: #fff3e0; color: #f97316; }
+.weight-ic       { background: #e8f5ff; color: #1a6fff; }
+.workout-ic      { background: #f3e8ff; color: #9333ea; }
+.water-ic        { background: #e0f7fa; color: #06b6d4; }
+.bmi-ic          { background: #fdf4ff; color: #d946ef; }
+.calorie-burn-ic { background: #fff1f0; color: #ef4444; }
+.stat-item-info { flex: 1; }
+.stat-item-label { font-size: 0.72rem; color: #7a8ba6; }
+.stat-item-val   { font-size: 0.88rem; font-weight: 700; color: #0d1b4b; }
+.stat-item-change { font-size: 0.72rem; font-weight: 600; white-space: nowrap; }
+.stat-item-change.good { color: #16a34a; }
+.stat-item-change.down { color: #16a34a; }
+.stat-item-change.bad  { color: #f87171; }
+
+/* Achievements Card */
+.achievements-card { background: #fff; border-radius: 18px; padding: 22px; border: 1px solid #e0e8ff; box-shadow: 0 2px 12px rgba(26,111,255,0.07); }
+.achievements-card h3 { font-size: 1rem; font-weight: 700; color: #0d1b4b; display: flex; align-items: center; gap: 8px; margin-bottom: 16px; }
+.achievements-card h3 i { color: #f59e0b; }
+.badges-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.badge-item { display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 10px 6px; border-radius: 12px; text-align: center; transition: transform 0.2s; }
+.badge-item:hover { transform: scale(1.05); }
+.badge-item.earned { background: linear-gradient(135deg, #fffbeb, #fef3c7); border: 1px solid #fde68a; }
+.badge-item.locked { background: #f4f7ff; border: 1px solid #e0e8ff; opacity: 0.6; }
+.badge-icon { font-size: 1.6rem; }
+.badge-name { font-size: 0.65rem; font-weight: 700; color: #0d1b4b; line-height: 1.2; }
+.badge-sub  { font-size: 0.6rem; color: #7a8ba6; }
+.badge-item.earned .badge-sub { color: #16a34a; font-weight: 600; }
+
+/* BMI Chart Card */
+.bmi-chart-card { background: #fff; border-radius: 18px; padding: 22px; border: 1px solid #e0e8ff; box-shadow: 0 2px 12px rgba(26,111,255,0.07); }
+.bmi-status { display: flex; align-items: center; justify-content: space-between; margin-top: 14px; }
+.bmi-status-badge { padding: 4px 12px; border-radius: 12px; font-size: 0.76rem; font-weight: 600; }
+.bmi-status-badge.normal { background: #f0fff4; color: #16a34a; }
+.bmi-val { font-size: 0.82rem; font-weight: 700; color: #0d1b4b; }
+
+/* ================================ OVERLAY + RESPONSIVE ================================ */
+.sidebar-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.4); z-index: 199; }
+.sidebar-overlay.active { display: block; }
+@media (max-width: 1200px) { .goal-cards-row { grid-template-columns: repeat(2, 1fr); } .bottom-row { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 992px) { .sidebar { transform: translateX(-100%); } .sidebar.open { transform: translateX(0); } .main-content { margin-left: 0; } .charts-row { grid-template-columns: 1fr; } }
+@media (max-width: 600px) { .goal-cards-row { grid-template-columns: repeat(2, 1fr); } .bottom-row { grid-template-columns: 1fr; } .page-body { padding: 16px; } .topbar { padding: 12px 16px; } .badges-grid { grid-template-columns: repeat(4, 1fr); } }

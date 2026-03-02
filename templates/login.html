@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FitCheck — Login</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="../static/css/login.css"/>
+</head>
+<body>
+
+  <!-- Background Elements -->
+  <div class="dots-pattern"></div>
+  <div class="bg-shape bg-shape-1"></div>
+  <div class="bg-shape bg-shape-2"></div>
+  <div class="bg-shape bg-shape-3"></div>
+  <div class="bg-shape bg-shape-4"></div>
+
+  <div class="auth-wrapper">
+
+    <!-- LEFT PANEL -->
+    <div class="left-panel">
+      <div class="brand">
+        <div class="brand-icon">💙</div>
+        <div class="brand-name">Fit<span>Check</span></div>
+      </div>
+
+      <h2>Your Smart Health<br/>Companion</h2>
+      <p>Track your health goals, monitor progress<br/>and live a better life every day.</p>
+
+      <ul class="feature-list">
+        <li>
+          <div class="feature-icon">🔥</div>
+          Calorie & Nutrition Tracker
+        </li>
+        <li>
+          <div class="feature-icon">⚖️</div>
+          BMI & Weight Monitor
+        </li>
+        <li>
+          <div class="feature-icon">🏋️</div>
+          Personalized Workout Plans
+        </li>
+        <li>
+          <div class="feature-icon">🥗</div>
+          Smart Diet Recommendations
+        </li>
+        <li>
+          <div class="feature-icon">📈</div>
+          Progress Charts & Insights
+        </li>
+      </ul>
+    </div>
+
+    <!-- RIGHT PANEL (Form) -->
+    <div class="right-panel">
+
+      <div class="form-title" id="formTitle">Welcome Back 👋</div>
+      <div class="form-subtitle" id="formSubtitle">Login to your FitCheck account</div>
+
+      <!-- Tab Switcher -->
+      <div class="tab-switcher">
+        <button class="tab-btn active" onclick="switchTab('login')">Login</button>
+        <button class="tab-btn" onclick="switchTab('register')">Register</button>
+      </div>
+
+      <!-- LOGIN FORM -->
+      <div class="form-panel active" id="loginPanel">
+
+        <label class="field-label">Email Address</label>
+        <div class="input-wrap">
+          <i class="fas fa-envelope input-icon"></i>
+          <input type="email" id="loginEmail" class="field-input" placeholder="you@example.com"/>
+        </div>
+        <div id="loginEmailErr" class="error-msg">⚠ Please enter a valid email.</div>
+
+        <label class="field-label">Password</label>
+        <div class="input-wrap">
+          <i class="fas fa-lock input-icon"></i>
+          <input type="password" id="loginPassword" class="field-input" placeholder="Enter your password"/>
+          <i class="fas fa-eye toggle-pw" onclick="togglePw('loginPassword', this)"></i>
+        </div>
+        <div id="loginPwErr" class="error-msg">⚠ Password must be at least 6 characters.</div>
+
+        <div class="forgot-link"><a href="#">Forgot password?</a></div>
+
+        <button class="btn-submit" onclick="handleLogin()">
+          <i class="fas fa-sign-in-alt"></i> Login
+        </button>
+
+        <div class="divider">or</div>
+
+        <button class="btn-google">
+          <img src="https://www.google.com/favicon.ico" width="16" alt="Google"/> Continue with Google
+        </button>
+
+        <div class="toast-msg" id="loginSuccess">✅ Login successful! Redirecting to dashboard...</div>
+      </div>
+
+      <!-- REGISTER FORM -->
+      <div class="form-panel" id="registerPanel">
+
+        <label class="field-label">Full Name</label>
+        <div class="input-wrap">
+          <i class="fas fa-user input-icon"></i>
+          <input type="text" id="regName" class="field-input" placeholder="Your full name"/>
+        </div>
+        <div id="regNameErr" class="error-msg">⚠ Name is required.</div>
+
+        <label class="field-label">Email Address</label>
+        <div class="input-wrap">
+          <i class="fas fa-envelope input-icon"></i>
+          <input type="email" id="regEmail" class="field-input" placeholder="you@example.com"/>
+        </div>
+        <div id="regEmailErr" class="error-msg">⚠ Please enter a valid email.</div>
+
+        <label class="field-label">Password</label>
+        <div class="input-wrap">
+          <i class="fas fa-lock input-icon"></i>
+          <input type="password" id="regPassword" class="field-input" placeholder="Create a password" oninput="checkStrength(this.value)"/>
+          <i class="fas fa-eye toggle-pw" onclick="togglePw('regPassword', this)"></i>
+        </div>
+        <div class="strength-bar">
+          <div class="strength-fill" id="strengthFill"></div>
+        </div>
+        <div class="strength-text" id="strengthText">Password strength</div>
+
+        <label class="field-label">Confirm Password</label>
+        <div class="input-wrap">
+          <i class="fas fa-lock input-icon"></i>
+          <input type="password" id="regConfirm" class="field-input" placeholder="Confirm your password"/>
+          <i class="fas fa-eye toggle-pw" onclick="togglePw('regConfirm', this)"></i>
+        </div>
+        <div id="regConfirmErr" class="error-msg">⚠ Passwords do not match.</div>
+
+        <button class="btn-submit" onclick="handleRegister()">
+          <i class="fas fa-user-plus"></i> Create Account
+        </button>
+
+        <div class="toast-msg" id="registerSuccess">🎉 Account created! Redirecting to login...</div>
+      </div>
+
+    </div><!-- end right-panel -->
+  </div><!-- end auth-wrapper -->
+
+  <!-- Custom JS -->
+  <script src="../static/js/login.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FitCheck — Weight Tracker</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="../static/css/weight.css"/>
+</head>
+<body>
+
+<div class="app-wrapper">
+
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="brand">
+        <div class="brand-icon">💙</div>
+        <div class="brand-name">Fit<span>Check</span></div>
+      </div>
+      <button class="sidebar-close d-lg-none" onclick="toggleSidebar()">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+
+    <div class="user-info">
+      <div class="avatar">RK</div>
+      <div>
+        <div class="user-name">Rahul Kumar</div>
+        <div class="user-goal">Goal: Lose Weight</div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Main Menu</div>
+      <a href="dashboard.html" class="nav-item"><i class="fas fa-th-large nav-icon"></i><span>Dashboard</span></a>
+      <a href="bmi.html"       class="nav-item"><i class="fas fa-weight nav-icon"></i><span>BMI Calculator</span></a>
+      <a href="calories.html"  class="nav-item"><i class="fas fa-fire nav-icon"></i><span>Calorie Tracker</span></a>
+      <a href="weight.html"    class="nav-item active"><i class="fas fa-balance-scale nav-icon"></i><span>Weight Tracker</span></a>
+
+      <div class="nav-section-label">Health</div>
+      <a href="diet.html"     class="nav-item"><i class="fas fa-apple-alt nav-icon"></i><span>Diet Plan</span></a>
+      <a href="workout.html"  class="nav-item"><i class="fas fa-dumbbell nav-icon"></i><span>Workout</span></a>
+      <a href="progress.html" class="nav-item"><i class="fas fa-chart-line nav-icon"></i><span>Progress</span></a>
+
+      <div class="nav-section-label">Account</div>
+      <a href="#"          class="nav-item"><i class="fas fa-cog nav-icon"></i><span>Settings</span></a>
+      <a href="login.html" class="nav-item logout"><i class="fas fa-sign-out-alt nav-icon"></i><span>Logout</span></a>
+    </nav>
+  </aside>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main class="main-content">
+
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="menu-toggle d-lg-none" onclick="toggleSidebar()">
+          <i class="fas fa-bars"></i>
+        </button>
+        <div class="page-title">
+          <h1>Weight Tracker</h1>
+          <p id="todayDate">Today, Loading...</p>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="notif-btn"><i class="fas fa-bell"></i><span class="notif-dot"></span></div>
+        <div class="avatar-sm">RK</div>
+      </div>
+    </header>
+
+    <div class="page-body">
+
+      <!-- ===== STAT CARDS ===== -->
+      <div class="stats-row">
+        <div class="stat-card current">
+          <div class="stat-icon"><i class="fas fa-weight"></i></div>
+          <div class="stat-val" id="currentWeight">72.0 kg</div>
+          <div class="stat-label">Current Weight</div>
+        </div>
+        <div class="stat-card goal-card">
+          <div class="stat-icon"><i class="fas fa-bullseye"></i></div>
+          <div class="stat-val" id="goalWeightDisplay">68.0 kg</div>
+          <div class="stat-label">Goal Weight</div>
+        </div>
+        <div class="stat-card lost">
+          <div class="stat-icon"><i class="fas fa-arrow-down"></i></div>
+          <div class="stat-val" id="weightLost">6.0 kg</div>
+          <div class="stat-label">Total Lost</div>
+        </div>
+        <div class="stat-card remaining-card">
+          <div class="stat-icon"><i class="fas fa-flag-checkered"></i></div>
+          <div class="stat-val" id="weightRemaining">4.0 kg</div>
+          <div class="stat-label">To Goal</div>
+        </div>
+      </div>
+
+      <!-- ===== MAIN GRID ===== -->
+      <div class="main-grid">
+
+        <!-- Log Weight Card -->
+        <div class="log-card">
+          <h3><i class="fas fa-plus-circle"></i> Log Weight</h3>
+
+          <div class="log-form">
+            <div class="field-group">
+              <label class="field-label">Date</label>
+              <div class="input-wrap">
+                <i class="fas fa-calendar input-icon"></i>
+                <input type="date" id="weightDate" class="field-input"/>
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label">Weight (kg)</label>
+              <div class="input-wrap">
+                <i class="fas fa-weight input-icon"></i>
+                <input type="number" id="weightVal" class="field-input" placeholder="e.g. 72.5" step="0.1"/>
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label">Note (optional)</label>
+              <div class="input-wrap">
+                <i class="fas fa-sticky-note input-icon"></i>
+                <input type="text" id="weightNote" class="field-input" placeholder="e.g. After gym"/>
+              </div>
+            </div>
+            <button class="btn-log" onclick="logWeight()">
+              <i class="fas fa-plus"></i> Log Weight
+            </button>
+          </div>
+
+          <!-- Set Goal -->
+          <div class="goal-section">
+            <h4><i class="fas fa-bullseye"></i> Set Goal Weight</h4>
+            <div class="goal-form">
+              <div class="input-wrap">
+                <i class="fas fa-flag input-icon"></i>
+                <input type="number" id="goalWeight" class="field-input" placeholder="Goal kg e.g. 68" step="0.1"/>
+              </div>
+              <button class="btn-goal" onclick="setGoal()">Set Goal</button>
+            </div>
+          </div>
+
+          <!-- Milestones -->
+          <div class="milestones">
+            <h4><i class="fas fa-trophy"></i> Milestones</h4>
+            <div class="milestone-list" id="milestoneList">
+              <div class="milestone achieved">
+                <span class="m-icon">🥉</span>
+                <span class="m-text">Lost 1 kg</span>
+                <span class="m-badge done">✅ Done</span>
+              </div>
+              <div class="milestone achieved">
+                <span class="m-icon">🥈</span>
+                <span class="m-text">Lost 3 kg</span>
+                <span class="m-badge done">✅ Done</span>
+              </div>
+              <div class="milestone achieved">
+                <span class="m-icon">🥇</span>
+                <span class="m-text">Lost 5 kg</span>
+                <span class="m-badge done">✅ Done</span>
+              </div>
+              <div class="milestone">
+                <span class="m-icon">🏆</span>
+                <span class="m-text">Reach Goal Weight</span>
+                <span class="m-badge pending">⏳ Pending</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chart Card -->
+        <div class="chart-card">
+          <div class="chart-header">
+            <h3>Weight Progress</h3>
+            <div class="filter-btns">
+              <button class="filter-btn active" onclick="filterChart('1M', this)">1M</button>
+              <button class="filter-btn" onclick="filterChart('3M', this)">3M</button>
+              <button class="filter-btn" onclick="filterChart('6M', this)">6M</button>
+              <button class="filter-btn" onclick="filterChart('ALL', this)">All</button>
+            </div>
+          </div>
+          <canvas id="weightChart" height="260"></canvas>
+        </div>
+
+      </div><!-- end main-grid -->
+
+      <!-- ===== WEIGHT HISTORY TABLE ===== -->
+      <div class="history-card">
+        <div class="history-header">
+          <h3><i class="fas fa-history"></i> Weight History</h3>
+          <button class="btn-clear" onclick="clearHistory()">
+            <i class="fas fa-trash"></i> Clear All
+          </button>
+        </div>
+        <div class="table-wrap">
+          <table class="history-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Date</th>
+                <th>Weight</th>
+                <th>Change</th>
+                <th>Note</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="historyBody">
+              <!-- Filled by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div><!-- end page-body -->
+  </main>
+</div>
+
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+<script src="../static/js/weight.js"></script>
+</body>
+</html>

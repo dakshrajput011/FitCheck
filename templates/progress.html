@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FitCheck — Progress Tracker</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="../static/css/progress.css"/>
+</head>
+<body>
+
+<div class="app-wrapper">
+
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="brand">
+        <div class="brand-icon">💙</div>
+        <div class="brand-name">Fit<span>Check</span></div>
+      </div>
+      <button class="sidebar-close d-lg-none" onclick="toggleSidebar()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="user-info">
+      <div class="avatar">RK</div>
+      <div>
+        <div class="user-name">Rahul Kumar</div>
+        <div class="user-goal">Goal: Lose Weight</div>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Main Menu</div>
+      <a href="dashboard.html" class="nav-item"><i class="fas fa-th-large nav-icon"></i><span>Dashboard</span></a>
+      <a href="bmi.html"       class="nav-item"><i class="fas fa-weight nav-icon"></i><span>BMI Calculator</span></a>
+      <a href="calories.html"  class="nav-item"><i class="fas fa-fire nav-icon"></i><span>Calorie Tracker</span></a>
+      <a href="weight.html"    class="nav-item"><i class="fas fa-balance-scale nav-icon"></i><span>Weight Tracker</span></a>
+      <div class="nav-section-label">Health</div>
+      <a href="diet.html"     class="nav-item"><i class="fas fa-apple-alt nav-icon"></i><span>Diet Plan</span></a>
+      <a href="workout.html"  class="nav-item"><i class="fas fa-dumbbell nav-icon"></i><span>Workout</span></a>
+      <a href="progress.html" class="nav-item active"><i class="fas fa-chart-line nav-icon"></i><span>Progress</span></a>
+      <div class="nav-section-label">Account</div>
+      <a href="#"          class="nav-item"><i class="fas fa-cog nav-icon"></i><span>Settings</span></a>
+      <a href="login.html" class="nav-item logout"><i class="fas fa-sign-out-alt nav-icon"></i><span>Logout</span></a>
+    </nav>
+  </aside>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main class="main-content">
+
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="menu-toggle d-lg-none" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+        <div class="page-title">
+          <h1>📊 Progress Tracker</h1>
+          <p id="todayDate">Today, Loading...</p>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="period-toggle">
+          <button class="period-btn active" onclick="setPeriod('week', this)">Week</button>
+          <button class="period-btn" onclick="setPeriod('month', this)">Month</button>
+          <button class="period-btn" onclick="setPeriod('year', this)">Year</button>
+        </div>
+        <div class="avatar-sm">RK</div>
+      </div>
+    </header>
+
+    <div class="page-body">
+
+      <!-- ===== GOAL PROGRESS CARDS ===== -->
+      <div class="goal-cards-row">
+
+        <div class="goal-card weight-goal">
+          <div class="goal-card-top">
+            <div class="goal-icon"><i class="fas fa-weight"></i></div>
+            <span class="goal-label">Weight Goal</span>
+          </div>
+          <div class="goal-progress-ring">
+            <canvas id="weightRing" width="100" height="100"></canvas>
+            <div class="ring-pct" id="weightPct">75%</div>
+          </div>
+          <div class="goal-detail">72 kg → 68 kg</div>
+          <div class="goal-sub">4 kg remaining</div>
+        </div>
+
+        <div class="goal-card calorie-goal">
+          <div class="goal-card-top">
+            <div class="goal-icon"><i class="fas fa-fire"></i></div>
+            <span class="goal-label">Calorie Goal</span>
+          </div>
+          <div class="goal-progress-ring">
+            <canvas id="calorieRing" width="100" height="100"></canvas>
+            <div class="ring-pct" id="caloriePct">62%</div>
+          </div>
+          <div class="goal-detail">1,240 / 2,000 kcal</div>
+          <div class="goal-sub">760 kcal remaining</div>
+        </div>
+
+        <div class="goal-card workout-goal">
+          <div class="goal-card-top">
+            <div class="goal-icon"><i class="fas fa-dumbbell"></i></div>
+            <span class="goal-label">Workout Goal</span>
+          </div>
+          <div class="goal-progress-ring">
+            <canvas id="workoutRing" width="100" height="100"></canvas>
+            <div class="ring-pct" id="workoutPct">80%</div>
+          </div>
+          <div class="goal-detail">4 / 5 days done</div>
+          <div class="goal-sub">1 day remaining</div>
+        </div>
+
+        <div class="goal-card water-goal">
+          <div class="goal-card-top">
+            <div class="goal-icon"><i class="fas fa-tint"></i></div>
+            <span class="goal-label">Water Goal</span>
+          </div>
+          <div class="goal-progress-ring">
+            <canvas id="waterRing" width="100" height="100"></canvas>
+            <div class="ring-pct" id="waterPct">72%</div>
+          </div>
+          <div class="goal-detail">1.8L / 2.5L</div>
+          <div class="goal-sub">0.7L remaining</div>
+        </div>
+
+      </div>
+
+      <!-- ===== CHARTS ROW ===== -->
+      <div class="charts-row">
+
+        <div class="chart-card big">
+          <div class="chart-header">
+            <h3>Weight Progress</h3>
+            <span class="trend down"><i class="fas fa-arrow-down"></i> -6 kg total</span>
+          </div>
+          <canvas id="weightChart" height="200"></canvas>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-header">
+            <h3>Daily Calories</h3>
+            <span class="trend neutral"><i class="fas fa-minus"></i> avg 1,880</span>
+          </div>
+          <canvas id="calorieChart" height="200"></canvas>
+        </div>
+
+      </div>
+
+      <!-- ===== STATS + ACHIEVEMENTS ===== -->
+      <div class="bottom-row">
+
+        <!-- Stats Summary -->
+        <div class="stats-card">
+          <h3><i class="fas fa-chart-bar"></i> This Week Summary</h3>
+          <div class="stats-list">
+            <div class="stat-item">
+              <div class="stat-item-icon calories-ic"><i class="fas fa-fire"></i></div>
+              <div class="stat-item-info">
+                <div class="stat-item-label">Avg Daily Calories</div>
+                <div class="stat-item-val">1,880 kcal</div>
+              </div>
+              <div class="stat-item-change down">▼ 120 kcal</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-item-icon weight-ic"><i class="fas fa-weight"></i></div>
+              <div class="stat-item-info">
+                <div class="stat-item-label">Weight Change</div>
+                <div class="stat-item-val">-0.8 kg</div>
+              </div>
+              <div class="stat-item-change good">▼ Lost</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-item-icon workout-ic"><i class="fas fa-dumbbell"></i></div>
+              <div class="stat-item-info">
+                <div class="stat-item-label">Workouts Done</div>
+                <div class="stat-item-val">4 / 5 days</div>
+              </div>
+              <div class="stat-item-change good">✅ 80%</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-item-icon water-ic"><i class="fas fa-tint"></i></div>
+              <div class="stat-item-info">
+                <div class="stat-item-label">Avg Water Intake</div>
+                <div class="stat-item-val">2.1 L/day</div>
+              </div>
+              <div class="stat-item-change good">▲ +0.3L</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-item-icon bmi-ic"><i class="fas fa-heartbeat"></i></div>
+              <div class="stat-item-info">
+                <div class="stat-item-label">Current BMI</div>
+                <div class="stat-item-val">23.4 — Normal</div>
+              </div>
+              <div class="stat-item-change good">✅ Good</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-item-icon calorie-burn-ic"><i class="fas fa-burn"></i></div>
+              <div class="stat-item-info">
+                <div class="stat-item-label">Calories Burned</div>
+                <div class="stat-item-val">2,450 kcal</div>
+              </div>
+              <div class="stat-item-change good">▲ This Week</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Achievements -->
+        <div class="achievements-card">
+          <h3><i class="fas fa-trophy"></i> Achievements</h3>
+          <div class="badges-grid">
+            <div class="badge-item earned">
+              <div class="badge-icon">🥇</div>
+              <div class="badge-name">First Log</div>
+              <div class="badge-sub">Earned</div>
+            </div>
+            <div class="badge-item earned">
+              <div class="badge-icon">🔥</div>
+              <div class="badge-name">7-Day Streak</div>
+              <div class="badge-sub">Earned</div>
+            </div>
+            <div class="badge-item earned">
+              <div class="badge-icon">⚖️</div>
+              <div class="badge-name">Lost 5 kg</div>
+              <div class="badge-sub">Earned</div>
+            </div>
+            <div class="badge-item earned">
+              <div class="badge-icon">💧</div>
+              <div class="badge-name">Hydration Hero</div>
+              <div class="badge-sub">Earned</div>
+            </div>
+            <div class="badge-item locked">
+              <div class="badge-icon">🏆</div>
+              <div class="badge-name">Goal Reached</div>
+              <div class="badge-sub">🔒 Locked</div>
+            </div>
+            <div class="badge-item locked">
+              <div class="badge-icon">💪</div>
+              <div class="badge-name">30-Day Streak</div>
+              <div class="badge-sub">🔒 Locked</div>
+            </div>
+            <div class="badge-item locked">
+              <div class="badge-icon">🧘</div>
+              <div class="badge-name">Yoga Master</div>
+              <div class="badge-sub">🔒 Locked</div>
+            </div>
+            <div class="badge-item locked">
+              <div class="badge-icon">🥗</div>
+              <div class="badge-name">Clean Eater</div>
+              <div class="badge-sub">🔒 Locked</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- BMI History Chart -->
+        <div class="bmi-chart-card">
+          <div class="chart-header">
+            <h3>BMI Trend</h3>
+            <span class="trend down"><i class="fas fa-arrow-down"></i> Improving</span>
+          </div>
+          <canvas id="bmiChart" height="180"></canvas>
+          <div class="bmi-status">
+            <span class="bmi-status-badge normal">Normal Weight</span>
+            <span class="bmi-val">BMI: 23.4</span>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+<script src="../static/js/progress.js"></script>
+</body>
+</html>

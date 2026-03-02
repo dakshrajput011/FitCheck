@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FitCheck — Dashboard</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="../static/css/dashboard.css"/>
+</head>
+<body>
+
+  <div class="app-wrapper">
+
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="brand">
+          <div class="brand-icon">💙</div>
+          <div class="brand-name">Fit<span>Check</span></div>
+        </div>
+        <button class="sidebar-close d-lg-none" onclick="toggleSidebar()">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+
+      <div class="user-info">
+        <div class="avatar">RK</div>
+        <div>
+          <div class="user-name">Rahul Kumar</div>
+          <div class="user-goal">Goal: Lose Weight</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">Main Menu</div>
+
+        <a href="dashboard.html" class="nav-item active">
+          <i class="fas fa-th-large nav-icon"></i>
+          <span>Dashboard</span>
+        </a>
+        <a href="bmi.html" class="nav-item">
+          <i class="fas fa-weight nav-icon"></i>
+          <span>BMI Calculator</span>
+        </a>
+        <a href="calories.html" class="nav-item">
+          <i class="fas fa-fire nav-icon"></i>
+          <span>Calorie Tracker</span>
+        </a>
+        <a href="weight.html" class="nav-item">
+          <i class="fas fa-balance-scale nav-icon"></i>
+          <span>Weight Tracker</span>
+        </a>
+
+        <div class="nav-section-label">Health</div>
+
+        <a href="diet.html" class="nav-item">
+          <i class="fas fa-apple-alt nav-icon"></i>
+          <span>Diet Plan</span>
+        </a>
+        <a href="workout.html" class="nav-item">
+          <i class="fas fa-dumbbell nav-icon"></i>
+          <span>Workout</span>
+        </a>
+        <a href="progress.html" class="nav-item">
+          <i class="fas fa-chart-line nav-icon"></i>
+          <span>Progress</span>
+        </a>
+
+        <div class="nav-section-label">Account</div>
+
+        <a href="#" class="nav-item">
+          <i class="fas fa-cog nav-icon"></i>
+          <span>Settings</span>
+        </a>
+        <a href="login.html" class="nav-item logout">
+          <i class="fas fa-sign-out-alt nav-icon"></i>
+          <span>Logout</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="main-content">
+
+      <!-- Top Navbar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle d-lg-none" onclick="toggleSidebar()">
+            <i class="fas fa-bars"></i>
+          </button>
+          <div class="page-title">
+            <h1>Dashboard</h1>
+            <p id="todayDate">Today, Loading...</p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" placeholder="Search..."/>
+          </div>
+          <div class="notif-btn">
+            <i class="fas fa-bell"></i>
+            <span class="notif-dot"></span>
+          </div>
+          <div class="avatar-sm">RK</div>
+        </div>
+      </header>
+
+      <!-- Page Body -->
+      <div class="page-body">
+
+        <!-- Greeting Banner -->
+        <div class="greeting-banner">
+          <div>
+            <h2 id="greetingText">Good Morning, Rahul! 👋</h2>
+            <p>You're doing great! Keep up the momentum today.</p>
+          </div>
+          <div class="banner-icon">🏃</div>
+        </div>
+
+        <!-- ===== STAT CARDS ===== -->
+        <div class="stats-grid">
+
+          <div class="stat-card calories">
+            <div class="stat-top">
+              <div class="stat-icon"><i class="fas fa-fire"></i></div>
+              <span class="stat-badge">Today</span>
+            </div>
+            <div class="stat-value">1,240</div>
+            <div class="stat-label">Calories Consumed</div>
+            <div class="stat-progress">
+              <div class="progress-bar-wrap">
+                <div class="progress-fill" style="width: 62%"></div>
+              </div>
+              <span>62% of 2,000 kcal goal</span>
+            </div>
+          </div>
+
+          <div class="stat-card bmi">
+            <div class="stat-top">
+              <div class="stat-icon"><i class="fas fa-weight"></i></div>
+              <span class="stat-badge">Current</span>
+            </div>
+            <div class="stat-value">23.4</div>
+            <div class="stat-label">BMI — Normal</div>
+            <div class="stat-progress">
+              <div class="progress-bar-wrap">
+                <div class="progress-fill" style="width: 55%"></div>
+              </div>
+              <span>Healthy range: 18.5 – 24.9</span>
+            </div>
+          </div>
+
+          <div class="stat-card weight">
+            <div class="stat-top">
+              <div class="stat-icon"><i class="fas fa-balance-scale"></i></div>
+              <span class="stat-badge">This Week</span>
+            </div>
+            <div class="stat-value">72 kg</div>
+            <div class="stat-label">Current Weight</div>
+            <div class="stat-progress">
+              <div class="progress-bar-wrap">
+                <div class="progress-fill" style="width: 70%"></div>
+              </div>
+              <span>Goal: 68 kg — 4 kg to go</span>
+            </div>
+          </div>
+
+          <div class="stat-card water">
+            <div class="stat-top">
+              <div class="stat-icon"><i class="fas fa-tint"></i></div>
+              <span class="stat-badge">Today</span>
+            </div>
+            <div class="stat-value">1.8 L</div>
+            <div class="stat-label">Water Intake</div>
+            <div class="stat-progress">
+              <div class="progress-bar-wrap">
+                <div class="progress-fill" style="width: 75%"></div>
+              </div>
+              <span>75% of 2.5 L goal</span>
+            </div>
+          </div>
+
+        </div><!-- end stats-grid -->
+
+        <!-- ===== CHARTS + TODAY'S PLAN ===== -->
+        <div class="mid-grid">
+
+          <!-- Weekly Calories Chart -->
+          <div class="chart-card">
+            <div class="card-header">
+              <h3>Weekly Calories</h3>
+              <div class="chart-legend">
+                <span class="legend-dot consumed"></span> Consumed
+                <span class="legend-dot burned"></span> Burned
+              </div>
+            </div>
+            <canvas id="caloriesChart" height="200"></canvas>
+          </div>
+
+          <!-- Today's Plan -->
+          <div class="plan-card">
+            <div class="card-header">
+              <h3>Today's Plan</h3>
+              <span class="view-all">View All</span>
+            </div>
+            <div class="plan-list">
+
+              <div class="plan-item done">
+                <div class="plan-check"><i class="fas fa-check"></i></div>
+                <div class="plan-info">
+                  <div class="plan-title">Morning Walk</div>
+                  <div class="plan-sub">30 min • 150 kcal burned</div>
+                </div>
+                <span class="plan-time">7:00 AM</span>
+              </div>
+
+              <div class="plan-item done">
+                <div class="plan-check"><i class="fas fa-check"></i></div>
+                <div class="plan-info">
+                  <div class="plan-title">Breakfast</div>
+                  <div class="plan-sub">Oats + Banana • 320 kcal</div>
+                </div>
+                <span class="plan-time">8:30 AM</span>
+              </div>
+
+              <div class="plan-item pending">
+                <div class="plan-check pending"><i class="fas fa-clock"></i></div>
+                <div class="plan-info">
+                  <div class="plan-title">Gym Session</div>
+                  <div class="plan-sub">45 min • Chest & Back</div>
+                </div>
+                <span class="plan-time">6:00 PM</span>
+              </div>
+
+              <div class="plan-item pending">
+                <div class="plan-check pending"><i class="fas fa-clock"></i></div>
+                <div class="plan-info">
+                  <div class="plan-title">Dinner</div>
+                  <div class="plan-sub">Dal + Rice + Salad • 450 kcal</div>
+                </div>
+                <span class="plan-time">8:00 PM</span>
+              </div>
+
+            </div>
+          </div>
+
+        </div><!-- end mid-grid -->
+
+        <!-- ===== BOTTOM GRID ===== -->
+        <div class="bottom-grid">
+
+          <!-- Weight Progress Chart -->
+          <div class="chart-card">
+            <div class="card-header">
+              <h3>Weight Progress</h3>
+              <span class="view-all" onclick="window.location='weight.html'">View All</span>
+            </div>
+            <canvas id="weightChart" height="160"></canvas>
+          </div>
+
+          <!-- Quick Actions -->
+          <div class="quick-card">
+            <div class="card-header">
+              <h3>Quick Actions</h3>
+            </div>
+            <div class="quick-grid">
+              <button class="quick-btn" onclick="window.location='calories.html'">
+                <i class="fas fa-fire"></i>
+                <span>Log Calories</span>
+              </button>
+              <button class="quick-btn" onclick="window.location='weight.html'">
+                <i class="fas fa-balance-scale"></i>
+                <span>Log Weight</span>
+              </button>
+              <button class="quick-btn" onclick="window.location='workout.html'">
+                <i class="fas fa-dumbbell"></i>
+                <span>Start Workout</span>
+              </button>
+              <button class="quick-btn" onclick="window.location='diet.html'">
+                <i class="fas fa-apple-alt"></i>
+                <span>Diet Plan</span>
+              </button>
+              <button class="quick-btn" onclick="window.location='bmi.html'">
+                <i class="fas fa-weight"></i>
+                <span>Check BMI</span>
+              </button>
+              <button class="quick-btn" onclick="window.location='progress.html'">
+                <i class="fas fa-chart-line"></i>
+                <span>Progress</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Recent Activity -->
+          <div class="activity-card">
+            <div class="card-header">
+              <h3>Recent Activity</h3>
+            </div>
+            <div class="activity-list">
+              <div class="activity-item">
+                <div class="act-icon calories-ic"><i class="fas fa-fire"></i></div>
+                <div class="act-info">
+                  <div class="act-title">Logged Lunch</div>
+                  <div class="act-sub">Chicken Rice • 520 kcal</div>
+                </div>
+                <span class="act-time">2h ago</span>
+              </div>
+              <div class="activity-item">
+                <div class="act-icon weight-ic"><i class="fas fa-balance-scale"></i></div>
+                <div class="act-info">
+                  <div class="act-title">Weight Logged</div>
+                  <div class="act-sub">72.3 kg recorded</div>
+                </div>
+                <span class="act-time">5h ago</span>
+              </div>
+              <div class="activity-item">
+                <div class="act-icon workout-ic"><i class="fas fa-dumbbell"></i></div>
+                <div class="act-info">
+                  <div class="act-title">Workout Done</div>
+                  <div class="act-sub">Morning Walk • 30 min</div>
+                </div>
+                <span class="act-time">7h ago</span>
+              </div>
+              <div class="activity-item">
+                <div class="act-icon water-ic"><i class="fas fa-tint"></i></div>
+                <div class="act-info">
+                  <div class="act-title">Water Logged</div>
+                  <div class="act-sub">500ml added</div>
+                </div>
+                <span class="act-time">8h ago</span>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- end bottom-grid -->
+
+      </div><!-- end page-body -->
+    </main>
+  </div><!-- end app-wrapper -->
+
+  <!-- Sidebar Overlay (mobile) -->
+  <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+  <!-- Custom JS -->
+  <script src="../static/js/dashboard.js"></script>
+
+</body>
+</html>
